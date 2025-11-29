@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Quiz Portal</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background-color: #ffe3e3; }
+        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 90%; max-width: 600px; }
+        #intro-screen { text-align: center; }
+        #quiz-portal { display: none; }
+        .question-card { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        .options label { display: block; margin-bottom: 10px; cursor: pointer; }
+        .options input[type="radio"] { margin-right: 10px; }
+        .navigation button { padding: 10px 20px; margin: 5px; cursor: pointer; border: none; border-radius: 4px; background-color: #007bff; color: white; }
+        #submit-btn { background-color: #28a745; }
+        #question-number { font-weight: bold; margin-bottom: 10px; display: block; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="intro-screen">
+            <h1>Welcome to the JavaScript Quiz!</h1>
+            <p>This test consists of <b>15 multiple-choice questions</b> designed to challenge your knowledge of core JavaScript concepts.</p>
+            <p>You will be presented with one question at a time. Use the <b>Next</b> and <b>Previous</b> buttons to navigate. <b>Don't forget to select your answer!</b></p>
+            <p>Good luck!</p>
+            <button id="start-test-btn">Enter The Test Portal</button>
+        </div>
+
+        <div id="quiz-portal">
+            <h2>JavaScript Knowledge Test</h2>
+            <div id="quiz-content">
+                <span id="question-number"></span>
+                <p id="question-text"></p>
+                <div id="options-container" class="options">
+                    </div>
+            </div>
+
+            <div class="navigation">
+                <button id="prev-btn" disabled>Previous</button>
+                <button id="next-btn">Next</button>
+                <button id="submit-btn" class="hidden">Submit Test</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h1>Quiz Results</h1>
+            <div id="score-summary">Loading Score...</div>
+            <h2>Detailed Answers</h2>
+            <div id="detailed-results"></div>
+            <div class="navigation">
+                <button id="restart-btn">Restart Quiz</button>
+                <button id="back-to-portal-btn">Back to Portal</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
